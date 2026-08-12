@@ -1,0 +1,16 @@
+{
+  "name": "FateZen AI",
+  "short_name": "FateZen",
+  "description": "每日东方运势，给出有依据的行动判断",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F5EF",
+  "theme_color": "#1F7A5C",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

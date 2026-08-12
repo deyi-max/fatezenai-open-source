@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="56.123" viewBox="0 0 520 456" role="img">
+  <title>FateZen AI Small Logo V2.0-R1</title>
+  <desc>Compact FateZen AI symbol in black with a green detail for light backgrounds.</desc>
+  <g transform="translate(260 10)">
+    <g fill="#000000">
+    <path d="M20 137H40C51 137 55 131 63 124C68 118 74 115 80 115H200L248 163Q250 165 248 167L200 215H80C74 215 68 212 63 206C55 199 51 193 40 193H20Z"/>
+    <path d="M-20 187H-40C-51 187-55 181-63 174C-68 168-74 165-80 165H-200L-248 213Q-250 215-248 217L-200 265H-80C-74 265-68 262-63 256C-55 249-51 243-40 243H-20Z"/>
+    <rect x="-31" y="86" width="62" height="325" rx="10"/>
+    <circle cx="0" cy="38" r="38"/>
+  </g>
+    <path d="M-34 386H34V412H64C70 412 74 416 74 422V434H-74V422C-74 416-70 412-64 412H-34Z" fill="#000000"/>
+  <rect x="-13" y="418" width="26" height="8" rx="4" fill="#B7F500"/>
+  </g>
+</svg>

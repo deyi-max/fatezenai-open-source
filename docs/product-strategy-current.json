@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "status": "frozen",
+  "version": "V3.3",
+  "effectiveDate": "2026-08-11",
+  "strategyPath": "docs/fatezenai-product-strategy-v3.3.md",
+  "authorityPath": "brand/strategy/product-strategy-authority-v3.3.md",
+  "supersededStrategyFilesRetainedForAudit": [
+    "docs/fatezenai-product-strategy-v3.2.md",
+    "docs/fatezenai-product-strategy-v3.1.md"
+  ],
+  "supersededStrategyFilesDeleted": [
+    "docs/fatezenai-product-strategy-v3.0.md",
+    "docs/fatezenai-product-strategy-v2.4.md"
+  ],
+  "legacySystemsRequiringMigration": [
+    "design-system-2.0-timing",
+    "timing-today-product-implementation"
+  ],
+  "migratedBrandSystemsRetainedForAudit": [
+    "brand-v2.0-r5 -> brand-v2.0-r6"
+  ]
+}

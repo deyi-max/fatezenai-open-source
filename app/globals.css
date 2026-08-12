@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "FZ Inter 4.1";
+  src: url("../brand/assets/fonts/inter-4.1/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Inter 4.1";
+  src: url("../brand/assets/fonts/inter-4.1/InterVariable-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --background: var(--ds-color-background-canvas);
+  --foreground: var(--ds-color-text-primary);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--ds-typography-font-family-latin);
+  font-size-adjust: from-font;
+  font-synthesis-weight: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+.fz-heading {
+  font-family: var(--ds-typography-font-family-latin);
+  letter-spacing: 0;
+}
+
+.fz-display-title {
+  font-family: var(--ds-typography-font-family-latin);
+  font-weight: var(--ds-typography-display-font-weight);
+  letter-spacing: var(--ds-typography-display-letter-spacing);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--ds-color-selection-background);
+}
+
+a,
+button,
+select,
+input,
+textarea {
+  letter-spacing: 0;
+}
+
+button,
+a,
+select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline-width: var(--ds-interaction-focus-visible-width);
+  outline-style: var(--ds-interaction-focus-visible-style);
+  outline-color: var(--ds-color-focus-ring-light);
+  outline-offset: var(--ds-interaction-focus-visible-offset);
+}
+
+:is([data-theme="dark"], [data-focus-surface="dark"], .dark):focus-visible,
+:is([data-theme="dark"], [data-focus-surface="dark"], .dark) :focus-visible,
+[data-ds-theme="dark"]:focus-visible,
+[data-ds-theme="dark"] :focus-visible {
+  outline-color: var(--ds-color-focus-ring-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-ds-theme="system"]:focus-visible,
+  [data-ds-theme="system"] :focus-visible {
+    outline-color: var(--ds-color-focus-ring-dark);
+  }
+}
+
+:is([data-theme="light"], [data-focus-surface="light"]):focus-visible,
+:is([data-theme="light"], [data-focus-surface="light"]) :focus-visible {
+  outline-color: var(--ds-color-focus-ring-light);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: var(--ds-theme-forced-colors-color-focus);
+  }
+
+  [data-focus-surface] {
+    border-color: var(--ds-theme-forced-colors-color-border);
+    background: var(--ds-theme-forced-colors-color-surface);
+    color: var(--ds-theme-forced-colors-color-text);
+    forced-color-adjust: auto;
+  }
+}
+
+.fz-display-number {
+  font-family: var(--ds-typography-font-family-latin);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: var(--ds-typography-data-large-font-weight);
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: var(--ds-motion-reduced-motion-duration) !important;
+    animation-duration: var(--ds-motion-reduced-motion-duration) !important;
+    animation-iteration-count: 1 !important;
+  }
+}

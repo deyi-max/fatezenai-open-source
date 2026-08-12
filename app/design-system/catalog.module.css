@@ -1,0 +1,292 @@
+.page {
+  min-height: 100vh;
+  padding: var(--ds-spacing-6);
+  background: var(--ds-color-background-canvas);
+  color: var(--ds-color-text-primary);
+}
+
+.hero,
+.section {
+  width: min(100%, var(--ds-layout-container-product));
+  margin-inline: auto;
+}
+
+.hero {
+  display: grid;
+  gap: var(--ds-spacing-4);
+  padding-block: var(--ds-spacing-8);
+}
+
+.hero h1,
+.section h2,
+.layer h3,
+.componentCard h4 {
+  margin: 0;
+}
+
+.hero h1 {
+  max-width: var(--ds-layout-judgment-width);
+  font-family: var(--ds-typography-display-large-font-family);
+  font-size: var(--ds-typography-display-large-font-size-desktop);
+  font-weight: var(--ds-typography-display-large-font-weight);
+  line-height: var(--ds-typography-display-large-line-height);
+  letter-spacing: var(--ds-typography-display-large-letter-spacing);
+}
+
+.hero > p:not(.eyebrow) {
+  max-width: var(--ds-layout-reading-width);
+  color: var(--ds-color-text-secondary);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--ds-color-action-default);
+  font-family: var(--ds-typography-label-font-family);
+  font-size: var(--ds-typography-label-font-size-desktop);
+  font-weight: var(--ds-typography-label-font-weight);
+  letter-spacing: var(--ds-typography-letter-spacing-eyebrow);
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-spacing-3);
+  align-items: center;
+}
+
+.actions a {
+  min-height: var(--ds-interaction-target-min-size);
+  display: inline-flex;
+  align-items: center;
+  color: var(--ds-color-action-default);
+}
+
+.section {
+  display: grid;
+  gap: var(--ds-spacing-8);
+  padding-block: var(--ds-spacing-8);
+  border-top: var(--ds-border-width-default) solid var(--ds-color-border-default);
+}
+
+.sectionHeading,
+.cardHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ds-spacing-4);
+}
+
+.sectionHeading > div,
+.layer,
+.componentCard,
+.harnessItem,
+.fixtureGroup,
+.harnessMatrix,
+.pageShellMatrix {
+  display: grid;
+  gap: var(--ds-spacing-3);
+}
+
+.fixtureGroup,
+.pageShellMatrix {
+  gap: var(--ds-spacing-4);
+}
+
+.fixtureGroup > h2,
+.harnessItem > h3 {
+  margin: 0;
+}
+
+.harnessItem > h3 {
+  color: var(--ds-color-text-secondary);
+  font-family: var(--ds-typography-label-font-family);
+  font-size: var(--ds-typography-label-font-size-desktop);
+  font-weight: var(--ds-typography-label-font-weight);
+}
+
+.harnessItem {
+  align-content: start;
+  padding: var(--ds-spacing-5);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-surface-default);
+  color: var(--ds-color-text-primary);
+}
+
+.fixtureRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-spacing-3);
+}
+
+.status,
+.cardHeading span,
+.success {
+  width: fit-content;
+  padding: var(--ds-spacing-1) var(--ds-spacing-3);
+  border: var(--ds-border-width-default) solid currentColor;
+  border-radius: var(--ds-radius-pill);
+  font-family: var(--ds-typography-label-font-family);
+  font-size: var(--ds-typography-label-font-size-desktop);
+  font-weight: var(--ds-typography-label-font-weight);
+}
+
+.harnessGrid,
+.catalogGrid {
+  display: grid;
+  gap: var(--ds-spacing-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ds-layout-component-catalog-card-min-width)), 1fr));
+}
+
+.darkSurface,
+.highContrast,
+.componentCard {
+  padding: var(--ds-spacing-5);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-surface-default);
+  color: var(--ds-color-text-primary);
+}
+
+.darkSurface {
+  background: var(--ds-theme-dark-color-surface);
+  color: var(--ds-theme-dark-color-text);
+}
+
+.highContrast {
+  border-width: var(--ds-border-width-strong);
+}
+
+.success {
+  color: var(--ds-color-status-success);
+}
+
+.layer + .layer {
+  margin-top: var(--ds-spacing-6);
+}
+
+.componentCard p,
+.componentCard dl,
+.componentCard dd {
+  margin: 0;
+}
+
+.componentCard > p,
+.cardHeading p,
+.sectionHeading > p {
+  color: var(--ds-color-text-secondary);
+}
+
+.componentCard dl {
+  display: grid;
+  gap: var(--ds-spacing-2);
+  font-family: var(--ds-typography-body-small-font-family);
+  font-size: var(--ds-typography-body-small-font-size-desktop);
+  line-height: var(--ds-typography-body-small-line-height);
+}
+
+.componentCard dl div {
+  display: grid;
+  grid-template-columns: var(--ds-layout-component-catalog-metadata-label-width) minmax(0, 1fr);
+  gap: var(--ds-spacing-2);
+}
+
+.componentCard dt {
+  color: var(--ds-color-text-secondary);
+}
+
+.componentCard dd {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  .page {
+    padding: var(--ds-spacing-4);
+  }
+
+  .sectionHeading {
+    display: grid;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --background: var(--ds-theme-dark-color-background);
+    --foreground: var(--ds-theme-dark-color-text);
+    color-scheme: dark;
+    background: var(--ds-theme-dark-color-background);
+    color: var(--ds-theme-dark-color-text);
+  }
+
+  .section {
+    border-color: var(--ds-theme-dark-color-border);
+  }
+
+  .componentCard {
+    border-color: var(--ds-theme-dark-color-border);
+    background: var(--ds-theme-dark-color-surface);
+    color: var(--ds-theme-dark-color-text);
+  }
+
+  .hero > p:not(.eyebrow),
+  .componentCard > p,
+  .cardHeading p,
+  .sectionHeading > p,
+  .componentCard dt {
+    color: var(--ds-color-text-inverse-muted);
+  }
+
+  .eyebrow {
+    color: var(--ds-color-text-inverse-muted);
+  }
+
+  .actions a {
+    color: var(--ds-color-text-inverse);
+  }
+
+  .pageShellControls button {
+    color: var(--ds-color-text-inverse);
+  }
+}
+
+@media (forced-colors: active) {
+  .darkSurface,
+  .highContrast,
+  .componentCard {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .success,
+  .status,
+  .cardHeading span {
+    color: CanvasText;
+    forced-color-adjust: auto;
+  }
+
+  .harnessItem {
+    border-color: var(--ds-theme-forced-colors-color-border);
+    background: var(--ds-theme-forced-colors-color-surface);
+    color: var(--ds-theme-forced-colors-color-text);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .harnessItem,
+  .componentCard,
+  .section {
+    border-width: var(--ds-border-width-strong);
+    border-color: currentColor;
+  }
+
+  .componentCard > p,
+  .cardHeading p,
+  .sectionHeading > p,
+  .componentCard dt,
+  .harnessItem > h3 {
+    color: currentColor;
+  }
+}

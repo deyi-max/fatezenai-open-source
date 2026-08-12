@@ -1,0 +1,233 @@
+{
+  "documentVersion": "1.0.5",
+  "ruleVersion": "fatezen-rules-2026.07",
+  "status": "legacy_engineering_baseline_research_only",
+  "verifiedAgainstCodeAt": "2026-08-04",
+  "authority": {
+    "productStrategy": "docs/fatezenai-product-strategy-v3.1.md",
+    "humanReadableRules": "docs/fortune-rule-version.md",
+    "modelMap": "docs/fortune-model-map.md"
+  },
+  "productBoundary": {
+    "v3_1V1IncludesTiming": false,
+    "todayEngineExposure": "legacy_research_only",
+    "mayDefineProductScope": false
+  },
+  "engine": {
+    "natal": {
+      "version": "fatezen-fortune-v0.3.5",
+      "generationSource": "local_lunar_javascript_iztro_rules_v0.3.5"
+    },
+    "daily": {
+      "version": "fatezen-daily-v0.3.2",
+      "generationSource": "local_natal_chart_daily_rules_v0.3.2"
+    }
+  },
+  "dependencies": {
+    "baziCalendar": {
+      "package": "lunar-javascript",
+      "resolvedVersion": "1.7.7"
+    },
+    "ziwei": {
+      "package": "iztro",
+      "resolvedVersion": "2.5.8",
+      "algorithm": "zhongzhou",
+      "config": {
+        "yearDivide": "normal",
+        "horoscopeDivide": "normal",
+        "ageDivide": "normal",
+        "dayDivide": "forward"
+      }
+    },
+    "verificationOnly": {
+      "independentBazi": "shunshi-bazi-core@0.2.0",
+      "supplementalBazi": "@openfate/bazi-engine@1.1.2",
+      "independentZiwei": "@ziweijs/core@0.3.0"
+    }
+  },
+  "calendarRules": {
+    "natalPillars": "Solar.getLunar().getEightChar()",
+    "yearPillar": "getYearInGanZhiExact",
+    "yearBoundary": "lichun",
+    "monthPillar": "getMonthInGanZhiExact",
+    "monthBoundary": "solar_terms",
+    "dayPillar": "getDayInGanZhiExact",
+    "annualTimelineRepresentativeDate": "07-01",
+    "annualTimelineRepresentativeReason": "Use a post-Lichun date to label each civil year's Ganzhi while exact dated readings still use the selected date."
+  },
+  "trueSolarTime": {
+    "method": "apparent_solar_time_v3",
+    "formula": "round((longitude - legalTimezoneOffsetHours * 15) * 4 + equationOfTimeMinutes)",
+    "equationOfTimeReference": "NOAA General Solar Position Calculations minute-level approximation",
+    "usesLegalTimezoneOffsetAtBirth": true,
+    "requiresExplicitOffsetWhenLocalTimeRepeats": true,
+    "rejectsNonexistentLocalTime": true,
+    "handlesDaylightSavingOffset": true,
+    "handlesDateRollover": true,
+    "includesEquationOfTime": true,
+    "claimBoundary": "minute_level_approximation_not_observatory_grade_ephemeris"
+  },
+  "birthPlaceProvenance": {
+    "statusRequiredForChart": "verified",
+    "allowedProviders": ["catalog", "geoapify"],
+    "timezoneSource": "coordinates_tz_lookup_v1",
+    "manualPlacePolicy": "needs_review_not_chartable",
+    "coordinateTimezoneMismatchPolicy": "reject",
+    "birthTimezoneAndCurrentTimezoneSeparated": true
+  },
+  "bazi": {
+    "hourPillarWhenBirthTimeUnknown": null,
+    "dayMasterSource": "day_pillar_heavenly_stem",
+    "includesHiddenStems": true,
+    "includesMonthCommand": true
+  },
+  "inputUncertainty": {
+    "missingBirthTimePolicy": "reject_single_chart_and_today",
+    "missingGenderPolicy": "reject_single_chart_and_today",
+    "invalidGenderPolicy": "reject",
+    "silentNoonDefault": false,
+    "silentMaleDefault": false,
+    "unknownTimeEnumeration": "all_1440_local_minutes",
+    "deduplicationKey": "gender_utc_offset_adjusted_date_ziwei_time_index_four_pillars_active_luck_cycle_segment_for_daily",
+    "stableFieldPolicy": "only_when_all_structural_candidates_agree",
+    "luckCycleStartPolicy": "excluded_from_stability_until_exact_time_is_known",
+    "singlePersonalizedTodayAllowed": false
+  },
+  "fiveElements": {
+    "scoreMethod": "visible_stems_hidden_stems_season_v2",
+    "visibleStemWeight": 1,
+    "hiddenStemWeights": {
+      "single": [1],
+      "double": [0.7, 0.3],
+      "triple": [0.6, 0.3, 0.1]
+    },
+    "monthHiddenStemSeasonMultiplier": 1.5,
+    "dominantRatioThreshold": 0.35,
+    "weakRatioThreshold": 0.1,
+    "dayMasterWeakSupportRatioThreshold": 0.32,
+    "dayMasterStrongSupportRatioThreshold": 0.55
+  },
+  "tenGods": {
+    "reference": "day_master_heavenly_stem",
+    "includesVisibleStems": true,
+    "includesHiddenStems": true,
+    "hiddenStemDistributionWeights": {
+      "main": 1,
+      "middle": 0.5,
+      "residual": 0.25
+    },
+    "structureGroups": [
+      "output",
+      "wealth",
+      "authority",
+      "resource",
+      "peer"
+    ]
+  },
+  "timing": {
+    "luckCycles": {
+      "source": "EightChar.getYun sect=2 pillars plus exact adjacent-Jie second-ratio start conversion",
+      "startMethod": "three-days-per-year-second-ratio-v1",
+      "startConversion": "3 days=1 year; 6 hours=1 month; 12 minutes=1 day; 30 seconds=1 hour; 1 second=2 minutes",
+      "ageConvention": "traditional_nominal_year",
+      "requiresGender": true,
+      "count": 8,
+      "currentCycleResolution": "birth_timezone_boundary_resolved_to_unique_utc_instant_then_mapped_to_account_timezone",
+      "currentCycleDayPrecision": true,
+      "currentCycleIntradaySplit": true,
+      "calculatedBoundaryRepeatedLocalTimePolicy": "earlier_occurrence",
+      "calculatedBoundaryNonexistentLocalTimePolicy": "first_valid_minute_after_gap"
+    },
+    "annualFlows": {
+      "count": 30,
+      "startYear": "reference_date_utc_year"
+    },
+    "monthlyAndDailyFlows": "calculated_for_selected_today_date"
+  },
+  "daily": {
+    "canonicalStatuses": [
+      "advance",
+      "observe",
+      "adjust",
+      "consolidate"
+    ],
+    "unknownStatusPolicy": "reject_not_fallback",
+    "randomness": false,
+    "scoreRange": {
+      "minimum": 45,
+      "maximum": 92
+    },
+    "influenceWeights": {
+      "luckCycle": 0.25,
+      "year": 0.35,
+      "month": 0.65,
+      "day": 1
+    }
+  },
+  "expression": {
+    "modelCalculates": true,
+    "aiExplainsOnly": true,
+    "aiMayChangeStructuredConclusion": false,
+    "confidenceMeans": "input_and_calculation_completeness_not_outcome_probability"
+  },
+  "feedbackBoundary": {
+    "userOutcomeFeedbackLearningEnabled": false,
+    "forcedReviewEnabled": false,
+    "personalBehaviorMayChangeFortuneCalculation": false,
+    "allowed": [
+      "internal_offline_evaluation",
+      "privacy_protected_aggregate_product_behavior_analysis"
+    ],
+    "aggregateBehaviorMayOnlyImprove": [
+      "scenario_taxonomy",
+      "synonym_matching",
+      "search_ranking",
+      "scenario_coverage",
+      "findability"
+    ]
+  },
+  "verification": {
+    "goldenCases": 40,
+    "edgeCases": 10,
+    "validCasesPassed": 49,
+    "expectedInvalidCasesPassed": 1,
+    "staticFieldComparisonsPassed": 602,
+    "staticFieldComparisonsTotal": 602,
+    "externalBaziComparisonsPassed": 80,
+    "externalBaziComparisonsTotal": 80,
+    "independentZiweiLifePalacePassed": 40,
+    "independentZiweiLifePalaceTotal": 40,
+    "independentZiweiFiveElementClassMatches": 21,
+    "independentZiweiLifePalaceStarMatches": 19,
+    "ziweiDifferencePolicy": "life_palace_branch_must_match_school_specific_bureau_and_stars_are_recorded",
+    "harbinAstronomicalTrueSolarDifferenceMinutes": 1,
+    "luckCycleStartBoundaryCasesPassed": 8034,
+    "luckCycleStartBoundaryCasesTotal": 8034,
+    "legacyLuckCycleStartYearBoundaryDifferences": 14,
+    "unknownBirthTimeLocalMinutesScanned": 1440,
+    "unknownBirthTimeHarbinStructuralCandidates": 14,
+    "unknownBirthTimeAndGenderRawInputsScanned": 2880,
+    "unknownBirthTimeAndGenderHarbinStructuralCandidates": 28,
+    "incompleteBirthSingleChartAllowed": false,
+    "incompleteBirthSingleTodayAllowed": false,
+    "fortuneTestsPassed": 90,
+    "fortuneTestsTotal": 90,
+    "calculationAssurancePassed": 33,
+    "calculationAssuranceTotal": 33,
+    "accuracyLabTypeScriptTestsPassed": 330,
+    "accuracyLabTypeScriptTestsTotal": 330,
+    "accuracyLabNoParticipantTestsPassed": 274,
+    "accuracyLabNoParticipantTestsTotal": 274,
+    "accuracyLabPythonTestsPassed": 120,
+    "accuracyLabPythonTestsTotal": 120,
+    "report": "docs/reports/fortune-accuracy-report.md"
+  },
+  "maturity": {
+    "modelStructure": "established",
+    "calculationEngineering": "versioned_baseline_established",
+    "outputStabilityValidation": "integration_regression_complete_for_covered_cases",
+    "userValueValidation": "not_complete",
+    "scientificValidityClaimed": false,
+    "outcomeAccuracyClaimed": false
+  }
+}

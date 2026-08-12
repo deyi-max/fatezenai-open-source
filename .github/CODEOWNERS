@@ -1,0 +1,18 @@
+# FateZen AI 默认代码责任人
+* @deyi-max
+
+# 第三步 Design System
+/design-system/ @deyi-max
+/components/ui/ @deyi-max
+/app/design-system/ @deyi-max
+/scripts/generate-design-system-tokens.mjs @deyi-max
+/scripts/verify-design-system-governance.mjs @deyi-max
+/scripts/tests/verify-design-system-governance.test.mjs @deyi-max
+/scripts/tests/legacy-component-imports.test.mjs @deyi-max
+/tests/design-system/ @deyi-max
+/.github/workflows/design-system.yml @deyi-max
+/package.json @deyi-max
+
+# 品牌 Token 上游，仅由品牌责任人审批
+/brand/enforcement/runtime/ @deyi-max
+/brand/tokens/ @deyi-max
